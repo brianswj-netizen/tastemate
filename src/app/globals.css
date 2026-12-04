@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/**
+ * Higashi-inspired tokens (Sunset / Cobalt / Landscape / Dusty Pink / Warm Cream).
+ * Legacy aliases (--coral, --sage, --cream) keep existing screens working.
+ */
+:root {
+  /* Canonical */
+  --sunset: #f47d32;
+  --cobalt: #2447c6;
+  --landscape: #238c70;
+  --dusty-pink: #d9a2b5;
+  --warm-cream: #fff6e8;
+  --charcoal: #222222;
+
+  /* Derived UI */
+  --sunset-dark: #d96520;
+  --sunset-soft: #fce4d4;
+  --landscape-soft: #d8eee6;
+  --cream-deep: #f3e8d8;
+  --dusty-pink-soft: #f5e4eb;
+  --danger: #b45309;
+
+  /* Legacy aliases → Higashi (no screen-by-screen rewrite) */
+  --coral: var(--sunset);
+  --coral-dark: var(--sunset-dark);
+  --coral-soft: var(--sunset-soft);
+  --sage: var(--landscape);
+  --sage-soft: var(--landscape-soft);
+  --cream: var(--warm-cream);
+
+  --background: var(--warm-cream);
+  --foreground: var(--charcoal);
+  --radius: 1rem;
+  --tab-h: 4.25rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --font-body: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-coral: var(--coral);
+  --color-charcoal: var(--charcoal);
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --font-sans: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--sunset) 18%, transparent) 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--landscape) 14%, transparent) 0%, transparent 50%),
+    radial-gradient(700px 400px at 80% 100%, color-mix(in srgb, var(--dusty-pink) 16%, transparent) 0%, transparent 45%),
+    linear-gradient(180deg, var(--warm-cream) 0%, var(--cream-deep) 100%);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--font-display), "DM Serif Display", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  width: min(100%, 480px);
+  margin-inline: auto;
+  min-height: 100dvh;
+  position: relative;
+  padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 0.5rem);
+}
+
+.surface {
+  background: color-mix(in srgb, white 78%, var(--cream));
+  border: 1px solid color-mix(in srgb, var(--charcoal) 8%, transparent);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 1.6s ease-in-out infinite;
+}
