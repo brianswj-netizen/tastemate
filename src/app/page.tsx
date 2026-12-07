@@ -1,5 +1,2 @@
 import { redirect } from "next/navigation";
-
-export default function RootPage() {
-  redirect("/ko");
-}
+export default function RootPage() { redirect("/taste.html"); }
