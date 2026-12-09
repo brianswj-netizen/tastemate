@@ -7,7 +7,7 @@ export const maxDuration = 60;
 const reply = (data: unknown, status = 200) => NextResponse.json(data, { status, headers: {"Cache-Control":"private, no-store"} });
 const calls: number[] = [];
 const failures: number[] = [];
-const enabled = () => Boolean(process.env.OPENAI_API_KEY && (process.env.TASTEMATE_ACCESS_CODE?.length ?? 0) >= 12);
+const enabled = () => Boolean(process.env.OPENAI_API_KEY && (process.env.TASTEMATE_ACCESS_CODE?.length ?? 0) >= 1);
 const term = z.object({word:z.string(),reading:z.string(),meaning:z.string()});
 const analysis = z.object({type:z.enum(["menu","sign","food","ingredient","other"]),title:z.string(),original:z.string(),summary:z.string(),uncertainty:z.string(),items:z.array(z.object({original:z.string(),name:z.string(),description:z.string(),price:z.string()})).max(40),questions:z.array(z.string()).max(5),terms:z.array(term).max(12)});
 const answer = z.object({answer:z.string(),terms:z.array(term).max(8)});
